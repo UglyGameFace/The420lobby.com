@@ -12,7 +12,6 @@ const arcadeCss = read("sesh-signal-v3.css");
 const client = read("script.js");
 const renderer = read("visual-engine.js");
 const leaf = read("assets/approved-leaf.svg");
-const lounge = read("assets/haunted-lounge.svg");
 const icon = read("favicon.svg");
 const smokeLogo = read("assets/approved-smoke-420.svg");
 const arcadePage=read("arcade-classic.html");
@@ -22,11 +21,13 @@ const game = read("sesh-signal.js");
 const gear = read("assets/sesh-gear.svg");
 
 test("hero communicates a 420-friendly gaming community, not haunted house branding", () => {
-  for(const text of ["AFTER","CHEERS,","WE PLAY","420 FRIENDLY","Discord","Minecraft","sesh","THE 420 LOBBY"]) {
+  for(const text of ["AFTER","CHEERS,","WE PLAY","420 FRIENDLY","Discord","sesh","THE 420 LOBBY"]) {
     assert.ok(html.toLowerCase().includes(text.toLowerCase()),"missing "+text);
   }
   assert.match(html,/id="hero-heading"/);
-  assert.match(html,/src="\/assets\/haunted-lounge\.svg"/);
+  assert.doesNotMatch(html,/haunted-lounge\.svg|lounge-xbox-controller|smoke-foreground|hero-smoke-trail/,
+    "drawn hero-scene leftovers from the old site must stay removed");
+  assert.doesNotMatch(html,/Minecraft|JAVA \+ BEDROCK/, "the Minecraft server no longer exists and must not be advertised");
   assert.match(html,/class="hero-nug" src="\/assets\/nug-hero\.webp"/);
   assert.match(html,/src="\/assets\/lobby-smoke-420-still\.webp\?v=20261017-smoke-flow4"/);
   assert.match(smokeLogo,/viewBox="0 0 245 116"/);
@@ -62,29 +63,31 @@ test("CHEERS and the realistic lit blunt have anchored motion within photographe
     "CHEERS must have many distinct smoke-animation frames instead of CSS pulsing");
 });
 
-test("nug and smoke art replaces leaf art across the homepage (owner ruling 2026-12-17)", () => {
+test("homepage pictures are real, aligned photos; leaf art and old-site leftovers stay removed (owner rulings 2026-12-17)", () => {
   const nug=fs.readFileSync(new URL("../assets/nug-hero.webp",import.meta.url));
   assert.equal(nug.toString("ascii",0,4),"RIFF");
   assert.equal(nug.toString("ascii",8,12),"WEBP");
   assert.ok(nug.length<200000,"nug art must be optimized");
   assert.match(html, /class="hero-nug" src="\/assets\/nug-hero\.webp"/);
-  assert.match(html, /class="seal-nug-photo" src="\/assets\/nug-hero\.webp"/);
-  assert.match(html, /class="card-nug-photo" src="\/assets\/nug-hero\.webp"/);
+  // One approved nug only: the same generated nug must not be reused as filler in other sections.
+  assert.equal((html.match(/nug-hero\.webp/g)||[]).length,1,"hero nug must not be reused in the Vibe seal or Hangout card");
+  // Vibe seal: a real macro photograph of a bud (Dank Nug Xyren, CC0), not the generated nug.
+  assert.match(html, /class="seal-bud-photo" src="\/assets\/photo-bud-macro\.webp"/);
+  // Cards: real photographs that depict what each card showcases.
+  assert.match(html, /class="hangout-photo" src="\/assets\/photo-hangout-gamescom\.webp"/);
+  assert.match(html, /class="dank-shield-photo" src="\/assets\/photo-shield-servers\.webp"/);
+  assert.match(html, /class="cinema-photo" src="\/assets\/photo-cinema-drivein\.webp"/);
+  assert.doesNotMatch(html, /dank-shield-weedtech-card\.webp/, "generated weed-tech leaf art must stay removed");
+  // Dank Cinema is being revived and is not live yet: the card must say so.
+  assert.match(html, /COMING BACK SOON \/\/ MOVIE NIGHT/);
   assert.match(html, /class="reality-smoke" src="\/assets\/approved-smoke-420\.svg"/);
-  assert.match(html, /class="smoke-foreground scene-layer"/);
   assert.doesNotMatch(html, /approved-leaf\.svg|botanical-leaf\.svg|Potleaf\.jpg|Cannabis-leaf-hemp\.jpg/);
   assert.doesNotMatch(html, /leaf-seal|seal-cannabis-photo|card-foliage-photo|reality-leaf|botanical-foreground/);
-  assert.match(css, /\.nug-seal img\.seal-nug-photo\{position:absolute;/);
+  assert.match(css, /\.nug-seal img\.seal-bud-photo\{position:absolute;/);
   const motionCss=read("motion-layer.css");
-  assert.match(motionCss, /\.card-nug-photo\{/);
+  assert.match(motionCss, /\.seal-bud-photo\{/);
+  assert.doesNotMatch(motionCss, /card-nug-photo|card-smoke-photo/, "Motion layer must not style removed card filler");
   assert.match(motionCss, /\.hero-nug\{[^}]*width:168px;height:168px;object-fit:contain/);
-  assert.match(lounge, /controller is rendered by the image in the hero scene/i);
-  assert.doesNotMatch(lounge, /id="lounge-controller"/, "do not keep the fake drawn gamepad");
-  assert.match(html, /class="lounge-xbox-controller scene-layer" src="https:\/\/commons\.wikimedia\.org\/wiki\/Special:Redirect\/file\/Xbox_Series_Controller_Carbon_Black\.jpg"/);
-  assert.match(css, /\.lounge-xbox-controller\{display:none\}/, "do not display a rectangular controller photograph behind the hero");
-  assert.match(css, /\.lounge-xbox-controller\{position:absolute;/);
-  assert.doesNotMatch(lounge, /d="M388 777h223"/);
-  assert.doesNotMatch(lounge, /d="M435 732h134l17 44H414Z"/);
   assert.match(icon, /haunted|ghost|\/svg>/i);
 });
 
@@ -119,10 +122,12 @@ test("photo-real smoke moves in raster frames, with a clean text header and pres
   assert.match(brandCss,/\.brand-lockup__smoke/);
   assert.match(brandCss,/@media\s*\(max-width:760px\)/);
   assert.match(html,/class="lobby-brand-banner"/);
-  assert.match(html,/src="\/assets\/the420lobby-neon-lounge\.webp"/);
+  assert.match(html,/src="\/assets\/photo-banner-lan\.webp"/, "homepage banner is a real LAN-party photograph now");
+  assert.doesNotMatch(html,/lobby-brand-banner[\s\S]{0,400}the420lobby-neon-lounge/, "generated neon-lounge banner must not return to the homepage");
   assert.match(html,/aria-label="The 420 Lobby home"/);
   assert.match(html,/ENTER THE LOBBY<\/span>/);
-  assert.match(html,/class="hero-smoke-trail" src="\/assets\/approved-left-smoke\.svg"/);
+  assert.match(html,/class="hero-wisp wisp-a" src="\/assets\/approved-left-smoke\.svg"/, "the Motion layer smoke wisps are the one hero smoke treatment");
+  assert.doesNotMatch(html,/hero-smoke-trail|smoke-foreground/, "old-site duplicate smoke layers stay removed");
   assert.match(html,/class="fx-switch"/);
   const animated=fs.readFileSync(new URL("../assets/lobby-smoke-420-loop.webp",import.meta.url));
   const poster=fs.readFileSync(new URL("../assets/lobby-smoke-420-still.webp",import.meta.url));
@@ -140,10 +145,11 @@ test("photo-real smoke moves in raster frames, with a clean text header and pres
 
 test("Dank Shield is semantic responsive content, not a stretched poster", () => {
   const redesign=read("lobby-redesign.css");
-  assert.ok(html.includes('class="dank-shield-weedtech-art" src="/assets/dank-shield-weedtech-card.webp"'));
+  assert.ok(html.includes('class="dank-shield-photo" src="/assets/photo-shield-servers.webp"'),"Shield card uses the real server-room photograph");
   assert.ok(!html.includes('dank-shield-logo.avif'),"old uploaded Shield image must not be displayed");
-  const art=fs.readFileSync(new URL("../assets/dank-shield-weedtech-card.webp",import.meta.url));
-  assert.ok(art.length>4000&&art.length<200000,"optimized Shield card art must be present and lightweight");
+  assert.ok(!html.includes('dank-shield-weedtech-card.webp'),"generated weed-tech leaf art must not be displayed");
+  const art=fs.readFileSync(new URL("../assets/photo-shield-servers.webp",import.meta.url));
+  assert.ok(art.length>4000&&art.length<400000,"optimized Shield card photo must be present and lightweight");
   assert.equal(art.toString("ascii",0,4),"RIFF");
   assert.equal(art.toString("ascii",8,12),"WEBP");
   assert.ok(!html.includes('file_00000000b25c822f94a1d2b422440108.png'));
@@ -162,20 +168,22 @@ test("Dank Shield is semantic responsive content, not a stretched poster", () =>
 
 test("experience cards use real licensed media and a unified design",()=>{
   const redesign=read("lobby-redesign.css");
-  assert.match(html,/class="cinema-photo" src="https:\/\/thumb\.wikimedia\.org\/[^"]+Empty_Movie_Theater/);
-  assert.match(html,/class="minecraft-photo" src="https:\/\/thumb\.wikimedia\.org\/[^"]+Minecraft_Beta_1\.8\.1_Gameplay_Screenshot/);
+  assert.match(html,/class="cinema-photo" src="\/assets\/photo-cinema-drivein\.webp"/);
+  assert.doesNotMatch(html,/Empty_Movie_Theater|Minecraft_Beta/, "hotlinked mismatched photos stay removed");
+  assert.doesNotMatch(html,/wikimedia\.org/, "homepage pictures are self-hosted, not hotlinked");
   assert.doesNotMatch(html,/class="film-reel"|class="voxel-scape"|class="cinema-beam"/);
   assert.match(redesign,/\.experience-card \.card-visual,\.experience-grid>\.shield-card \.shield-feature-art\{/);
   assert.match(redesign,/\.experience-card \.card-body h3,\.shield-feature-copy h3\{/);
-  for(const text of ["PLAN A MOVIE NIGHT","GET SERVER UPDATES","PROTECT THE LOBBY"])assert.ok(html.includes(text));
+  for(const text of ["GET MOVIE-NIGHT UPDATES","PROTECT THE LOBBY"])assert.ok(html.includes(text));
   assert.doesNotMatch(css,/Approved Dank Shield poster/);
 });
 
 test("all advertised community experiences remain present", () => {
   for(const id of ["main","vibe","experiences","after-dark","join"])assert.match(html,new RegExp('id="'+id+'"'));
-  for(const term of ["DANK","SHIELD","CINEMA","MINECRAFT","BEDROCK","JAVA","VOICE"])assert.ok(html.toUpperCase().includes(term),term);
-  assert.equal((html.match(/<article class="experience-card/g)||[]).length,4);
-  assert.equal((html.match(/class="card-body"/g)||[]).length,3, "Other cards retain HTML content");
+  for(const term of ["DANK","SHIELD","CINEMA","VOICE"])assert.ok(html.toUpperCase().includes(term),term);
+  for(const term of ["MINECRAFT","BEDROCK"])assert.ok(!html.toUpperCase().includes(term),"retired server must not be advertised: "+term);
+  assert.equal((html.match(/<article class="experience-card/g)||[]).length,3);
+  assert.equal((html.match(/class="card-body"/g)||[]).length,2, "Other cards retain HTML content");
   assert.equal((html.match(/class="shield-feature-copy"/g)||[]).length,1,"Shield has readable text, not text baked into an image");
 });
 
@@ -189,7 +197,7 @@ test("website outbound links go only to Discord and the owned arcade hostname", 
   const outgoing=[...html.matchAll(/<a\b[^>]*\bhref="(https?:[^"]+)"[^>]*>/g)];
   const urls=outgoing.map(([,url])=>url);
   const discord="https://discord.gg/the420lobby", arcade="https://arcade.the420lobby.com/";
-  assert.equal(urls.filter(url=>url===discord).length,8);
+  assert.equal(urls.filter(url=>url===discord).length,7);
   assert.ok(urls.includes(arcade),"main navigation must reach the arcade hostname");
   assert.doesNotMatch(html,/https:\/\/github\.com\//i,"source repository must not appear on public website");
   for(const [tag,url] of outgoing){
@@ -204,7 +212,7 @@ test("website outbound links go only to Discord and the owned arcade hostname", 
 test("does not invent server stats, Minecraft addresses, or Discord API credentials", () => {
   assert.doesNotMatch(html,/212\.192\.28\.160|25571|25845|minecraft:\/\/|bedrock:\/\//);
   assert.doesNotMatch(html,/live member count|online members: \d+|discord bot token|api token/i);
-  assert.match(html,/Minecraft connection details will be published/);
+  assert.doesNotMatch(html,/Minecraft/, "no Minecraft server exists to publish details for");
 });
 
 test("WebGL renders custom atmospheric shader and degrades gracefully", () => {
@@ -227,8 +235,8 @@ test("interaction controller preserves useful controls and reduced motion", () =
   assert.match(html,/class="skip-link"/);
 });
 
-test("CSS has original haunted experience and mobile/performance fallbacks",()=>{
-  for(const item of [".hero-scene",".smoke-foreground",".scene-cobweb",".experience-card",".reality-section",".reality-prism",".reality-slit",".logo-smoke",".join",".fx-off","prefers-reduced-motion","@media(max-width:760px)","@media(hover:none)"])assert.ok(css.includes(item),item);
+test("CSS has original experience layout and mobile/performance fallbacks",()=>{
+  for(const item of [".hero-scene",".reality-smoke",".scene-cobweb",".experience-card",".reality-section",".reality-prism",".reality-slit",".logo-smoke",".join",".fx-off","prefers-reduced-motion","@media(max-width:760px)","@media(hover:none)"])assert.ok(css.includes(item),item);
   assert.doesNotMatch(css,/\.portal-ring|--magenta:/);
   assert.match(css,/grid-template-columns:repeat\(12,minmax\(0,1fr\)\)/);
   assert.match(css,/experience-card:nth-child\(4n\+1\)/);
@@ -416,7 +424,7 @@ test("lounge room buttons switch between four real scenes, not one fixed backgro
   assert.doesNotMatch(styles,/\.lounge-scene-photo\{[^}]*background:[^}]*url\(/,
     "do not render the same hardcoded photo over every selection");
   const credits=read("credits.html");
-  for(const source of ["The best gaming room","Empty Movie Theater","Man playing video games","Gamer friends playing video game"])
+  for(const source of ["The best gaming room","Autokino in Tübingen kurz vor Filmbeginn","Cs gamer","Cuz We All Love To Play Video Games","Blizzard Overwatch Gamescom gaming","PartyLAN","NOIRLab HQ Server Racks","Dank Nug Xyren"])
     assert.ok(credits.includes(source),"missing attribution: "+source);
 });
 
