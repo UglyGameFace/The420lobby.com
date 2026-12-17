@@ -278,9 +278,9 @@ try {
         "the licensed photo/gameplay image is unavailable: "+selector);
     }
     await page.locator(".hangout-card").scrollIntoViewIfNeeded();
-    await page.locator("img.card-foliage-photo").evaluate(img=>img.decode());
-    assert.ok(await page.locator("img.card-foliage-photo").evaluate(img=>img.naturalWidth>0),
-      "real Hangout card foliage photo failed to load");
+    await page.locator("img.card-nug-photo").evaluate(img=>img.decode());
+    assert.ok(await page.locator("img.card-nug-photo").evaluate(img=>img.naturalWidth>0),
+      "real Hangout card nug photo failed to load");
     await page.locator("#hero-heading").scrollIntoViewIfNeeded();
     await page.locator("img.lounge-xbox-controller").evaluate(el => el.decode());
     assert.equal(await page.locator("img.lounge-xbox-controller").evaluate(el=>el.complete && el.naturalWidth>0),true,
