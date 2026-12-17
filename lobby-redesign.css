@@ -186,7 +186,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .vibe-grid,.community-proof .proof-grid{grid-template-columns:1fr;gap:30px}
   .big-type{font-size:clamp(52px,11.3vw,86px)}
   .vibe-aside{grid-template-columns:90px 1fr;gap:15px}
-  .leaf-seal{width:90px;height:90px}
+  .nug-seal{width:90px;height:90px}
   .experiences-heading{display:block;margin-bottom:30px}
   .experiences-heading>p{margin-top:22px}
   .experience-grid{grid-template-columns:1fr;gap:17px}
