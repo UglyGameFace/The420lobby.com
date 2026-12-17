@@ -97,7 +97,7 @@ try {
       assert.equal(await nav.isVisible(),false,scenario.name+" Escape should dismiss nav");
     }
 
-    assert.equal(await page.locator(".experience-card").count(),4);
+    assert.equal(await page.locator(".experience-card").count(),3);
 
     assert.equal(await page.locator("#interactive-lounge").count(),1,"interactive lounge missing");
 
@@ -131,8 +131,8 @@ try {
     await page.locator(".lounge-hotspot--cinema").click();
     const cinemaImage=await loungeImage.getAttribute("src");
     assert.notEqual(cinemaImage,arcadeImage,"cinema must replace arcade photo");
-    assert.match(cinemaImage,/Empty_Movie_Theater/);
-    assert.match(await loungeImage.getAttribute("alt"),/movie theater/i);
+    assert.match(cinemaImage,/photo-cinema-drivein\.webp/);
+    assert.match(await loungeImage.getAttribute("alt"),/drive-in movie night/i);
     if(scenario.name==="desktop"){
       await loungeImage.evaluate(img=>img.decode());
       await page.waitForFunction(()=>document.querySelector("#lounge-scene-photo").dataset.photoState==="ready",
@@ -145,12 +145,12 @@ try {
     await page.locator(".lounge-hotspot--cinema").press("ArrowRight");
     assert.notEqual(await loungeImage.getAttribute("src"),cinemaImage,
       "keyboard navigation must change the scene image");
-    assert.match(await loungeImage.getAttribute("src"),/Man_playing_video_games/);
+    assert.match(await loungeImage.getAttribute("src"),/photo-lounge-profile\.webp/);
     assert.equal(await page.locator("#lounge-preview-title").textContent(),"YOUR PLAYER CORNER");
     assert.equal(await page.locator("#lounge-preview-link").getAttribute("href"),"https://arcade.the420lobby.com/#profile");
     assert.equal(await page.locator(".lounge-hotspot--profile").getAttribute("aria-pressed"),"true");
     await page.locator(".lounge-hotspot--crew").click();
-    assert.match(await loungeImage.getAttribute("src"),/Gamer_friends_playing_video_game/);
+    assert.match(await loungeImage.getAttribute("src"),/photo-lounge-crew\.webp/);
     assert.equal(await page.locator("#lounge-preview-link").getAttribute("href"),"#join");
     await page.locator(".lounge-hotspot--arcade").click();
     assert.equal(await loungeImage.getAttribute("src"),arcadeImage,"arcade image should restore");
@@ -165,7 +165,7 @@ try {
     await page.locator("#lounge-secret").click({clickCount:4});
     assert.equal(await page.locator('html').getAttribute("data-lounge-theme"),"halloween");
 
-    assert.equal(await page.locator(".card-body").count(),3,"other three experience cards retain semantic HTML");
+    assert.equal(await page.locator(".card-body").count(),2,"other experience cards retain semantic HTML");
     assert.equal(await page.locator(".shield-card .shield-card-link").count(),1,"responsive Shield card preserves visible accessible CTA");
     assert.equal(await page.locator("#sesh-stage").count(),1,"arcade field is missing");
     assert.equal(await page.locator("#sesh-start").count(),1,"arcade start is missing");
@@ -217,14 +217,15 @@ try {
     assert.equal(arcadePresentation.machineBorder,"1px","cabinet framing not styled");
     assert.ok(arcadePresentation.machineHeight>450,"arcade cabinet missing");
 
-    assert.equal(await page.locator('a[href="https://discord.gg/the420lobby"]').count(),8);
-    assert.equal(await page.locator("img.lounge-illustration").evaluate(el=>el.complete && el.naturalWidth>0),true,"hero illustration failed");
+    assert.equal(await page.locator('a[href="https://discord.gg/the420lobby"]').count(),7);
+    assert.equal(await page.locator("img.lounge-illustration").count(),0,"drawn hero illustration must stay removed");
+    assert.equal(await page.locator("img.lounge-xbox-controller").count(),0,"hidden controller photo leftover must stay removed");
     await page.locator(".nug-seal").scrollIntoViewIfNeeded();
-    await page.locator(".nug-seal img.seal-nug-photo").evaluate(img => img.decode());
-    assert.ok(await page.locator(".nug-seal img.seal-nug-photo").evaluate(img => img.complete && img.naturalWidth>0),
-      "Good Stuff badge nug failed to load");
+    await page.locator(".nug-seal img.seal-bud-photo").evaluate(img => img.decode());
+    assert.ok(await page.locator(".nug-seal img.seal-bud-photo").evaluate(img => img.complete && img.naturalWidth>0),
+      "Good Stuff badge bud photo failed to load");
     await page.locator(".shield-card").scrollIntoViewIfNeeded();
-    const brand=page.locator(".shield-card img.dank-shield-weedtech-art");
+    const brand=page.locator(".shield-card img.dank-shield-photo");
     await brand.evaluate(img=>img.decode());
     // Test the actual responsive composition rather than a hardcoded 2:3
     // poster ratio. Media, text and CTA must remain readable at any width.
@@ -242,13 +243,13 @@ try {
         art:box(art),copy:box(copy),title:box(heading),cta:box(action),
         viewport:innerWidth,documentWidth:document.documentElement.scrollWidth};
     });
-    assert.ok(shieldGeometry.loaded,"weed-tech Shield artwork failed to decode: "+JSON.stringify(shieldGeometry));
+    assert.ok(shieldGeometry.loaded,"Shield server photograph failed to decode: "+JSON.stringify(shieldGeometry));
     assert.ok(shieldGeometry.card.left>=-2 && shieldGeometry.card.right<=scenario.size.width+2,
       "Shield card overflows viewport: "+JSON.stringify(shieldGeometry));
     assert.ok(shieldGeometry.documentWidth<=scenario.size.width+2,
       "page has horizontal overflow: "+JSON.stringify(shieldGeometry));
     assert.ok(shieldGeometry.img.width>=160 && shieldGeometry.img.height>=170,
-      "Shield weed-tech artwork must fill the media well: "+JSON.stringify(shieldGeometry));
+      "Shield photograph must fill the media well: "+JSON.stringify(shieldGeometry));
     assert.ok(Math.abs(shieldGeometry.art.width-shieldGeometry.img.width)<=2 &&
       Math.abs(shieldGeometry.art.height-shieldGeometry.img.height)<=2,
       "Shield imagery must cover its dedicated visual well: "+JSON.stringify(shieldGeometry));
@@ -265,35 +266,23 @@ try {
     const featureMedia = await page.evaluate(() => {
       const rect = selector => document.querySelector(selector).getBoundingClientRect();
       return [".hangout-card .card-visual",".shield-card .shield-feature-art",
-        ".cinema-card .card-visual",".minecraft-card .card-visual"]
+        ".cinema-card .card-visual"]
         .map(selector => ({height:rect(selector).height,width:rect(selector).width}));
     });
     assert.ok(Math.max(...featureMedia.map(r=>r.height))-Math.min(...featureMedia.map(r=>r.height))<=3,
-      "all four cards require matching media panel heights: "+JSON.stringify(featureMedia));
-    for (const selector of [".cinema-card .cinema-photo",".minecraft-card .minecraft-photo"]) {
+      "all three cards require matching media panel heights: "+JSON.stringify(featureMedia));
+    for (const selector of [".cinema-card .cinema-photo",".hangout-card .hangout-photo"]) {
       const photo=page.locator(selector);
       await photo.scrollIntoViewIfNeeded();
       await photo.evaluate(img=>img.decode());
       assert.ok(await photo.evaluate(img=>img.complete&&img.naturalWidth>=500),
         "the licensed photo/gameplay image is unavailable: "+selector);
     }
-    await page.locator(".hangout-card").scrollIntoViewIfNeeded();
-    await page.locator("img.card-nug-photo").evaluate(img=>img.decode());
-    assert.ok(await page.locator("img.card-nug-photo").evaluate(img=>img.naturalWidth>0),
-      "real Hangout card nug photo failed to load");
+    await page.locator(".lobby-brand-banner").scrollIntoViewIfNeeded();
+    await page.locator(".lobby-brand-banner img").evaluate(img=>img.decode());
+    assert.ok(await page.locator(".lobby-brand-banner img").evaluate(img=>img.complete&&img.naturalWidth>=1000),
+      "real banner photograph failed to load");
     await page.locator("#hero-heading").scrollIntoViewIfNeeded();
-    await page.locator("img.lounge-xbox-controller").evaluate(el => el.decode());
-    assert.equal(await page.locator("img.lounge-xbox-controller").evaluate(el=>el.complete && el.naturalWidth>0),true,
-      "actual Xbox controller photograph failed to load");
-    if (scenario.mobile) {
-      const controller=await page.locator("img.lounge-xbox-controller").evaluate(el=>{
-        const r=el.getBoundingClientRect();
-        return {left:r.left,right:r.right,width:r.width,viewport:innerWidth};
-      });
-      assert.equal(controller.width,0,
-        "unretouched controller photo must remain hidden until a clean licensed cutout is integrated: "+JSON.stringify(controller));
-    }
-    assert.equal(await page.locator("img.smoke-foreground").evaluate(el=>el.complete && el.naturalWidth>0),true,"smoke foreground failed");
     await page.locator("img.brand-smoke-image").evaluate(img=>img.decode());
     assert.equal(await page.locator("img.brand-smoke-image").evaluate(el=>el.complete && el.naturalWidth>0),true,"animated smoke 420 failed");
     const countPaintedPixels = async locator => locator.evaluate(img => {
@@ -309,10 +298,9 @@ try {
         });
     assert.ok(await countPaintedPixels(page.locator("img.brand-smoke-image"))>200,"rendered wordmark loaded but is invisible");
     assert.ok(await countPaintedPixels(page.locator("img.cheers-art"))>200,"CHEERS smoke art loaded but is invisible");
-    assert.ok(await countPaintedPixels(page.locator("img.smoke-foreground"))>100,"smoke foreground loaded but is invisible");
     if(scenario.mobile) {
       assert.equal(await page.locator("img.cheers-leaf").count(),0,"old overlay leaf must not cover realistic CHEERS");
-      assert.ok(await countPaintedPixels(page.locator("img.hero-smoke-trail"))>100,"natural left smoke image is invisible");
+      assert.ok(await countPaintedPixels(page.locator("img.hero-wisp.wisp-a"))>100,"Motion smoke wisp is invisible");
     }
     assert.equal(await page.locator(".cheers-art").evaluate(el=>el.complete && el.naturalWidth===1100),true,"realistic joint and smoke asset failed to load");
     assert.equal(await page.locator(".cheers-word").textContent(),"CHEERS,","hero slogan regressed");
@@ -321,7 +309,7 @@ try {
     assert.equal(await page.locator(".logo-prefix").textContent(),"THE");
     assert.equal(await page.locator(".logo-suffix").textContent(),"LOBBY");
     assert.equal(await page.locator(".logo").textContent(),"THELOBBY","420 is an animated image, not CSS lettering");
-    assert.equal(await page.locator(".lobby-brand-banner img").getAttribute("src"),"/assets/the420lobby-neon-lounge.webp");
+    assert.equal(await page.locator(".lobby-brand-banner img").getAttribute("src"),"/assets/photo-banner-lan.webp");
     assert.equal(await page.locator(".logo").getAttribute("aria-label"),"The 420 Lobby home");
     // Previous image and hero checks scroll to lower-page sections; narrow phones
     // can leave the non-sticky header above the viewport. Restore the real
@@ -373,8 +361,8 @@ try {
     }));
     assert.ok(logoPixels.complete && logoPixels.width===280 && logoPixels.height===176,
       "The photo-derived smoke frames must decode at 280x176: "+JSON.stringify(logoPixels));
-    assert.equal(await page.locator(".lobby-brand-banner img").evaluate(img=>img.complete && img.naturalWidth===2172),true,
-      "The full original lounge artwork must be present, not a redraw");
+    assert.equal(await page.locator(".lobby-brand-banner img").evaluate(img=>img.complete && img.naturalWidth===2000),true,
+      "The real LAN-party banner photograph must be present at full resolution");
     assert.equal(await page.locator(".reality-prism").count(),1,"optical prism missing");
     const cheersArt=await page.evaluate(()=>{
       const rect=s=>{
@@ -445,7 +433,7 @@ try {
       await page.screenshot({path:"artifacts/"+scenario.name+"-arcade-styled.png",animations:"disabled",timeout:30000});
     }
     await page.screenshot({path:"artifacts/"+scenario.name+".png",animations:"disabled",timeout:10000});
-    for (const selector of ["#vibe","#experiences","#sesh-signal",".hangout-card",".shield-card",".cinema-card",".minecraft-card","#after-dark",".community-proof","#join"]) {
+    for (const selector of ["#vibe","#experiences","#sesh-signal",".hangout-card",".shield-card",".cinema-card","#after-dark",".community-proof","#join"]) {
       await page.locator(selector).scrollIntoViewIfNeeded();
       await page.waitForTimeout(90);
     }

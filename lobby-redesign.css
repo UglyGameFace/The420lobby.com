@@ -46,7 +46,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .experiences-heading{display:flex;align-items:end;justify-content:space-between;gap:clamp(24px,5vw,70px);margin-bottom:45px}
 .experiences-heading>p{max-width:370px;font-size:clamp(15px,1.4vw,18px);line-height:1.6}
 .experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(17px,2.4vw,31px);align-items:stretch}
-/* The four experience cards share a single real-media composition. */
+/* The experience cards share a single real-media composition. */
 .experience-card:nth-child(n),.experience-grid>.experience-card:nth-child(n){
   grid-column:auto;min-height:0;margin:0;transform:none;clip-path:none;
   border:1px solid var(--stroke);border-radius:19px;overflow:hidden;
@@ -62,15 +62,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(7,18,12,.06) 20%,rgba(7,18,12,.15) 59%,rgba(7,18,12,.68) 100%)
 }
-.experience-card .card-foliage-photo,
-.experience-card .cinema-photo,.experience-card .minecraft-photo{
+.experience-card .hangout-photo,
+.experience-card .cinema-photo{
   position:absolute;inset:0;width:100%;height:100%;max-width:none;
   display:block;object-fit:cover;opacity:1;mask-image:none;
   filter:saturate(.83) contrast(1.07) brightness(.84)
 }
-.experience-card .card-foliage-photo{object-position:center 40%;filter:saturate(.82) contrast(1.09) brightness(.76)}
+.experience-card .hangout-photo{object-position:center 42%}
 .experience-card .cinema-photo{object-position:50% 55%;filter:saturate(.88) contrast(1.07) brightness(.82)}
-.experience-card .minecraft-photo{object-position:center 50%;filter:saturate(.88) contrast(1.05) brightness(.87)}
 .experience-card .card-visual-stamp,.experience-grid>.shield-card .shield-art-label{
   position:absolute;z-index:3;top:auto;right:auto;bottom:16px;left:20px;
   transform:none;padding:8px 11px;border:1px solid rgba(183,245,159,.25);
@@ -116,7 +115,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   border:0;border-radius:0;box-shadow:none;pointer-events:none;
   background:linear-gradient(180deg,rgba(2,16,9,.04) 42%,rgba(2,16,9,.46) 100%)
 }
-.experience-grid>.shield-card .dank-shield-weedtech-art{
+.experience-grid>.shield-card .dank-shield-photo{
   display:block;position:absolute;inset:0;
   width:100%;height:100%;max-width:none;max-height:none;
   object-fit:cover;object-position:center 48%;
@@ -270,3 +269,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     border-bottom:1px solid var(--lime);
   }
 }
+
+/* With the Minecraft card removed (the server no longer exists), the
+   three remaining cards would leave a gap in the 2-column grid; the
+   last card (Dank Cinema) spans the full row on desktop. The mobile
+   single-column rules above keep grid-column:1 !important there. */
+.experiences .experience-grid>.experience-card:last-child{grid-column:1/-1}

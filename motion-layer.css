@@ -9,10 +9,8 @@
 .hero-wisp.wisp-b{left:9%;bottom:52%;width:84px;height:106px;opacity:.38}
 .hero-wisp.wisp-c{left:5%;bottom:34%;width:64px;height:82px;opacity:.3}
 
-.nug-seal img.seal-nug-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:15px;opacity:1;transform:rotate(-4deg);mix-blend-mode:normal;mask-image:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.nug-seal img.seal-bud-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;transform:none;mix-blend-mode:normal;mask-image:none;filter:saturate(.95) contrast(1.05)}
 
-.experience-card .card-smoke-photo{position:absolute;top:0;left:0;width:100%;height:70%;object-fit:cover;opacity:.38;filter:blur(1px);mask-image:linear-gradient(to bottom,rgba(0,0,0,.95) 0%,#000 45%,transparent 100%);pointer-events:none}
-.experience-card .card-nug-photo{position:absolute;z-index:1;top:1%;left:50%;transform:translateX(-50%);height:64%;width:auto;max-width:82%;object-fit:contain;opacity:.96;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5));pointer-events:none}
 
 .reality-smoke{opacity:.22}
 
@@ -22,5 +20,5 @@
   .hero-wisp.wisp-a{left:0;bottom:48%;width:84px;height:106px}
   .hero-wisp.wisp-b{display:none}
   .hero-wisp.wisp-c{display:none}
-  .nug-seal img.seal-nug-photo{padding:9px}
+  .nug-seal img.seal-bud-photo{padding:0}
 }
