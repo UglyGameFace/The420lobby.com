@@ -16,7 +16,7 @@ body.arcade-page{background:radial-gradient(ellipse 75% 30% at 55% 4%,rgba(67,12
 .marquee{border-color:rgba(190,242,177,.24);background:rgba(124,175,116,.08)}
 .game-card{border-radius:17px;border-color:rgba(177,232,170,.25);background:linear-gradient(150deg,#152a1f,#0d1c17);box-shadow:0 15px 36px rgba(0,0,0,.2)}
 .game-card:hover,.game-card:focus-within{border-color:var(--lime);box-shadow:0 20px 48px rgba(0,0,0,.36)}
-.game-card .game-art{height:clamp(210px,22vw,285px);background:linear-gradient(150deg,#25442c,#07150f),url("/assets/the420lobby-neon-lounge.webp") center/cover no-repeat;isolation:isolate;overflow:hidden}
+.game-card .game-art{height:clamp(210px,22vw,285px);background:linear-gradient(150deg,rgba(37,68,44,.84),rgba(7,21,15,.93)),url("/assets/photo-hangout-gamescom.webp") center/cover no-repeat;isolation:isolate;overflow:hidden}
 .game-art .game-card-photo{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center;filter:brightness(.75) saturate(.88) contrast(1.08);transition:transform .28s ease,filter .28s ease}
 .game-art .game-card-photo:not([src]),.game-art .game-card-photo[hidden],.game-art.artwork-fallback .game-card-photo{display:none}
 .game-card:hover .game-card-photo{transform:none;filter:brightness(.83) saturate(.95)}
@@ -41,7 +41,7 @@ body.arcade-page{background:radial-gradient(ellipse 75% 30% at 55% 4%,rgba(67,12
 .mini-hud{border-color:rgba(174,239,154,.38);background:linear-gradient(120deg,#153124,#1b281e);border-radius:15px 15px 0 0}
 .mini-metric{border-color:rgba(187,243,173,.22)}
 .mini-metric>span{color:#cce1c7}
-.mini-board{background:linear-gradient(150deg,rgba(5,19,13,.67),rgba(8,20,15,.81)),url("/assets/the420lobby-neon-lounge.webp") center/cover no-repeat;border-color:rgba(184,247,177,.36);border-radius:0 0 16px 16px}
+.mini-board{background:linear-gradient(150deg,rgba(5,19,13,.67),rgba(8,20,15,.81)),url("/assets/photo-hangout-gamescom.webp") center/cover no-repeat;border-color:rgba(184,247,177,.36);border-radius:0 0 16px 16px}
 .mini-board::before{opacity:.15}
 .mini-overlay{background:linear-gradient(135deg,rgba(7,23,15,.91),rgba(8,20,17,.95))}
 .mini-overlay-title{color:#c1f7a3}
@@ -61,7 +61,7 @@ body.arcade-page{background:radial-gradient(ellipse 75% 30% at 55% 4%,rgba(67,12
 .mini-target>.mini-art-photo{width:90%;height:90%;border-radius:50%;border:2px solid rgba(199,252,181,.35)}
 .mini-overlay>.mini-art-photo{width:96px;height:96px;border-radius:20px;border:1px solid rgba(191,254,173,.45)}
 /* Home-page Sesh uses the same photographic props but original rules. */
-#sesh-signal .sesh-stage{background:linear-gradient(140deg,rgba(5,25,14,.63),rgba(6,23,15,.88)),url("/assets/the420lobby-neon-lounge.webp") center/cover no-repeat}
+#sesh-signal .sesh-stage{background:linear-gradient(140deg,rgba(5,25,14,.63),rgba(6,23,15,.88)),url("/assets/photo-lounge-arcade.webp") center/cover no-repeat}
 #sesh-signal .sesh-item{border-radius:15px;overflow:visible;background:#10291d;border:2px solid rgba(180,248,154,.66);box-shadow:0 5px 18px #0009;padding:3px}
 #sesh-signal .sesh-item-photo{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:11px;filter:brightness(.91) saturate(.95);overflow:hidden}
 #sesh-signal .sesh-item-art[hidden]{display:none}

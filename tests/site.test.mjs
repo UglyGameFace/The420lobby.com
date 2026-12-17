@@ -341,7 +341,14 @@ test("all Arcade game accessories are represented by photographs, not SVG props"
   assert.doesNotMatch(game,/createElementNS\("http:\/\/www\.w3\.org\/2000\/svg","svg"\)/);
   assert.doesNotMatch(mini,/createElementNS|sesh-gear\.svg/);
   assert.match(mini,/createPhoto\(kind/);
-  assert.match(arcade,/src="\/assets\/the420lobby-neon-lounge\.webp"/);
+  assert.match(arcade,/src="\/assets\/photo-hangout-gamescom\.webp"/);
+  assert.doesNotMatch(arcade,/the420lobby-neon-lounge/,"generated neon-lounge artwork must not return to the arcade");
+  assert.match(polish,/photo-hangout-gamescom\.webp/,"game-card and mini-board backgrounds are the real Gamescom photograph");
+  assert.match(polish,/photo-lounge-arcade\.webp/,"arcade Sesh stage background is the real gaming-room photograph");
+  assert.doesNotMatch(polish,/the420lobby-neon-lounge/,"generated neon-lounge artwork must not return to arcade styling");
+  const seshPhoto=read("sesh-photo.css");
+  assert.match(seshPhoto,/photo-lounge-arcade\.webp/,"homepage Sesh stage background is the real gaming-room photograph");
+  assert.doesNotMatch(seshPhoto,/the420lobby-neon-lounge/,"generated neon-lounge artwork must not return to the homepage Sesh stage");
   assert.doesNotMatch(arcade,/class="gear-collage"|class="memory-collage"|class="timing-orbit"|src="\/assets\/arcade-night\.svg"/);
   assert.equal((arcade.match(/class="game-card-photo"/g)||[]).length,3);
   assert.match(polish,/\.sesh-item-photo/);

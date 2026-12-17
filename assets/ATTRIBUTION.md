@@ -5,11 +5,11 @@
 
 Barlow Condensed ExtraBold by Jeremy Tribby, obtained from google/fonts (ofl/barlowcondensed), is bundled for reliable arcade headings under the SIL Open Font License 1.1. See BarlowCondensed-OFL.txt.
 
-The 420 Lobby neon lounge banner and matching header wordmark are original generated artwork supplied for the website. Both shipped WebP files derive from the **same** rendered image (the wordmark is a tighter crop). The original pixels are not redrawn with SVG or CSS; CSS handles only proportional layout and responsive sizing.
+The 420 Lobby header wordmark is original generated artwork supplied for the website. The former neon lounge banner WebP, which derived from the same rendered image, was removed from the site and deleted on 2026-12-17 at the owner's direction; every banner, hero and background that used it now uses real photographs (see the photograph credits below). The original pixels are not redrawn with SVG or CSS; CSS handles only proportional layout and responsive sizing.
 
-The responsive header's live smoke is a **48-frame, transparency-preserving animated WebP** created from the photo-real smoke numerals in the original generated neon lounge artwork. Real wisps are advected between frames, rather than redrawn as SVG glyphs. The companion still WebP is used for reduced-motion / data-saver settings and when the site's FX toggle is off. The full lounge banner remains unchanged in its lower homepage location.
+The responsive header's live smoke is a **48-frame, transparency-preserving animated WebP** created from the photo-real smoke numerals in the original generated neon lounge artwork. Real wisps are advected between frames, rather than redrawn as SVG glyphs. The companion still WebP is used for reduced-motion / data-saver settings and when the site's FX toggle is off.
 
-The site header's complete 420 smoke wordmark and the hero's combined CHEERS lettering and lit blunt are original transparent rendered assets approved for this website. Both are served as compressed WebP images; the 420 uses an animated WebP with a static fallback for reduced-motion, data-saver, and disabled effects. The lower lounge banner remains unchanged.
+The site header's complete 420 smoke wordmark and the hero's combined CHEERS lettering and lit blunt are original transparent rendered assets approved for this website. Both are served as compressed WebP images; the 420 uses an animated WebP with a static fallback for reduced-motion, data-saver, and disabled effects.
 
 2026-10-17 smoke-flow update: The original approved photographic 420 and CHEERS/blunt artwork are still the raster sources. The transparent animated WebP files contain multiple periodically deformed smoke-texture frames, with stable bright numeral cores and an anchored blunt. They replace earlier whole-image vertical bouncing and opacity-only shimmer. Motion stops on reduced-motion, Save-Data or the website FX-off setting. No vector smoke artwork is generated.
 

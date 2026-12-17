@@ -77,11 +77,11 @@ try {
     await page.waitForFunction(() => document.querySelector("#auth-status")?.textContent !== "Checking sign-in availability…");
     assert.equal(await page.locator(".game-card-photo").count(),3,
       width+"px landing game cards must use photographs instead of SVG collages");
-    assert.equal(await page.locator(".hero-art img").getAttribute("src"),"/assets/the420lobby-neon-lounge.webp");
+    assert.equal(await page.locator(".hero-art img").getAttribute("src"),"/assets/photo-hangout-gamescom.webp");
     const artSizing=await page.locator(".game-card .game-art").evaluateAll(wells=>wells.map(well=>{
       const rect=well.getBoundingClientRect(), img=well.querySelector(".game-card-photo");
       return {width:rect.width,height:rect.height,source:img?.getAttribute("src"),
-        hasLocalFallback:getComputedStyle(well).backgroundImage.includes("the420lobby-neon-lounge.webp")};
+        hasLocalFallback:getComputedStyle(well).backgroundImage.includes("photo-hangout-gamescom.webp")};
     }));
     assert.ok(artSizing.every(x=>x.width>=150&&x.height>=120&&x.hasLocalFallback),
       width+"px game card must remain visible with or without third-party photo: "+JSON.stringify(artSizing));
