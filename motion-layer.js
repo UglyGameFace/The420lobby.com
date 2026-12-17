@@ -43,10 +43,13 @@
     started = true;
     root.classList.add("motion-on");
 
-    /* Hero entrance: staggered, spring-settled. */
+    /* Hero entrance: staggered rise, transform only. Hero text is never
+       faded in: the site rule (styles.css keeps .entrance at opacity 1 and
+       tests/browser-smoke.mjs asserts it) is that hero copy is readable
+       immediately, so the entrance moves position, never opacity. */
     var entrance = document.querySelectorAll(".hero .entrance");
     if (entrance.length) {
-      track(animate(entrance, { opacity: [0, 1], y: [34, 0] },
+      track(animate(entrance, { y: [34, 0] },
         { duration: 0.9, delay: stagger(0.13, { startDelay: 0.08 }), easing: [0.16, 0.75, 0.2, 1] }));
     }
 
