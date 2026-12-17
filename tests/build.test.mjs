@@ -9,12 +9,13 @@ function walk(path) {
 test('production assets retain all games and branding while excluding private source and configuration',async()=>{
   await import('../scripts/build-static.mjs');
   const files=walk(join(root,'dist'));
-  for(const name of ['index.html','arcade.html','arcade-classic.html','credits.html','sesh-signal.js','arcade-games.js','arcade-api.js','shared/arcade-rules.mjs','shared/arcade-media.mjs','arcade-premium.css','sesh-photo.css','assets/arcade-night.svg','assets/the420lobby-neon-lounge.webp','assets/lobby-smoke-420-loop.webp','assets/lobby-smoke-420-still.webp','assets/cheers-real-smoke-blunt.webp','assets/cheers-real-smoke-blunt-loop.webp','assets/photo-hangout-gamescom.webp','assets/photo-cinema-drivein.webp','assets/photo-shield-servers.webp','assets/photo-bud-macro.webp','assets/photo-banner-lan.webp','assets/photo-lounge-arcade.webp','assets/photo-lounge-profile.webp','assets/photo-lounge-crew.webp','assets/nug-hero.webp','motion-layer.js','motion-layer.css','motion-vendor.js','smoke-brand.js','brand-header.css','lounge.js','lounge.css','_routes.json','_headers']) assert.ok(files.includes(name),name);
+  for(const name of ['index.html','arcade.html','arcade-classic.html','credits.html','sesh-signal.js','arcade-games.js','arcade-api.js','shared/arcade-rules.mjs','shared/arcade-media.mjs','arcade-premium.css','sesh-photo.css','assets/arcade-night.svg','assets/lobby-smoke-420-loop.webp','assets/lobby-smoke-420-still.webp','assets/cheers-real-smoke-blunt.webp','assets/cheers-real-smoke-blunt-loop.webp','assets/photo-hangout-gamescom.webp','assets/photo-cinema-drivein.webp','assets/photo-shield-servers.webp','assets/photo-bud-macro.webp','assets/photo-banner-lan.webp','assets/photo-lounge-arcade.webp','assets/photo-lounge-profile.webp','assets/photo-lounge-crew.webp','assets/nug-hero.webp','motion-layer.js','motion-layer.css','motion-vendor.js','smoke-brand.js','brand-header.css','lounge.js','lounge.css','_routes.json','_headers']) assert.ok(files.includes(name),name);
   for(const path of files) assert.doesNotMatch(path,/(?:^|\/)(?:functions|tests|migrations|scripts|node_modules|docs|\.git|\.env|\.dev\.vars|wrangler|README)/);
   const routes=JSON.parse(readFileSync(join(root,'dist/_routes.json'),'utf8'));
   for(const name of ['/sesh-signal.js','/arcade-games.js','/api/*','/auth/*']) assert.ok(routes.include.includes(name),'missing auth route '+name);
   assert.doesNotMatch(readFileSync(join(root,'dist/arcade-app.js'),'utf8'),/DISCORD_CLIENT_SECRET/);
-  for (const name of ['the420lobby-neon-lounge.webp','the420lobby-wordmark.webp']) {
+  assert.ok(!files.includes('assets/the420lobby-neon-lounge.webp'),'generated neon-lounge artwork must stay deleted');
+  for (const name of ['the420lobby-wordmark.webp']) {
     const data=readFileSync(join(root,'dist/assets',name));
     assert.equal(data.toString('ascii',0,4),'RIFF');
     assert.equal(data.toString('ascii',8,12),'WEBP');

@@ -232,12 +232,12 @@ const showToast = (msg: string) => {
               </div>
             </section>
 
-            {/* Official site artwork, shared with the homepage instead of a substitute logo. */}
-            <section className="lobby-brand-banner" aria-label="The 420 Lobby branded lounge artwork">
+            {/* Real community photograph, the same LAN-party banner the homepage uses. */}
+            <section className="lobby-brand-banner" aria-label="The 420 Lobby community gaming photograph">
               <div className="lobby-brand-banner-frame">
-                <img src="/assets/the420lobby-neon-lounge.webp"
-                  alt="The 420 Lobby smoke-formed 420, game controller, and green gaming lounge"
-                  width={2172} height={724} loading="lazy" decoding="async" />
+                <img src="/assets/photo-banner-lan.webp"
+                  alt="Photograph of a LAN party — rows of gamers playing together at a community gaming night"
+                  width={2000} height={667} loading="lazy" decoding="async" />
               </div>
             </section>
 

@@ -79,7 +79,7 @@ try{
     }
     assert.equal(await page.locator("#fx-toggle").isDisabled(),true,"reduced-motion preference should disable decorative effects");
     const banner=page.locator(".lobby-brand-banner-frame img");
-    assert.ok((await banner.getAttribute("src"))?.includes("the420lobby-neon-lounge.webp"),"site branded banner missing");
+    assert.ok((await banner.getAttribute("src"))?.includes("photo-banner-lan.webp"),"site branded banner missing");
     await banner.scrollIntoViewIfNeeded();
     await banner.evaluate(async img=>{await img.decode();});
     assert.ok(await banner.evaluate(img=>img.naturalWidth>0),"real lounge artwork failed to load");

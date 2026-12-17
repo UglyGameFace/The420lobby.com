@@ -1,6 +1,6 @@
 /* Sesh Signal photo presentation on the community homepage only.
    Deliberately separate from Arcade layout and color variables. */
-#sesh-signal .sesh-stage{background:linear-gradient(140deg,rgba(5,25,14,.63),rgba(6,23,15,.88)),url("/assets/the420lobby-neon-lounge.webp") center/cover no-repeat}
+#sesh-signal .sesh-stage{background:linear-gradient(140deg,rgba(5,25,14,.63),rgba(6,23,15,.88)),url("/assets/photo-lounge-arcade.webp") center/cover no-repeat}
 #sesh-signal .sesh-item{border-radius:15px;overflow:visible;background:#10291d;border:2px solid rgba(180,248,154,.66);box-shadow:0 5px 18px #0009;padding:3px}
 #sesh-signal .sesh-item-photo{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:11px;filter:brightness(.91) saturate(.95);overflow:hidden}
 #sesh-signal .sesh-item-art[hidden]{display:none}
