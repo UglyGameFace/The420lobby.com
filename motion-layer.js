@@ -110,8 +110,11 @@
         el.addEventListener("pointerdown", function () { if (fxOn()) track(animate(el, { scale: 0.97 }, { type: "spring", stiffness: 600, damping: 22 })); });
       });
       document.querySelectorAll(".experience-card").forEach(function (card) {
-        card.addEventListener("pointerenter", function () { if (fxOn()) track(animate(card, { scale: 1.015, y: -5 }, spring)); });
-        card.addEventListener("pointerleave", function () { track(animate(card, { scale: 1, y: 0 }, spring)); });
+        /* Lift only, no scale: a resting pointer would otherwise leave the
+           card zoomed 1.5%, and the four cards' media panels must keep
+           matching geometry (asserted in tests/browser-smoke.mjs). */
+        card.addEventListener("pointerenter", function () { if (fxOn()) track(animate(card, { y: -5 }, spring)); });
+        card.addEventListener("pointerleave", function () { track(animate(card, { y: 0 }, spring)); });
       });
     }
 
