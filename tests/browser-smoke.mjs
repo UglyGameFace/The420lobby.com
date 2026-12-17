@@ -219,10 +219,10 @@ try {
 
     assert.equal(await page.locator('a[href="https://discord.gg/the420lobby"]').count(),8);
     assert.equal(await page.locator("img.lounge-illustration").evaluate(el=>el.complete && el.naturalWidth>0),true,"hero illustration failed");
-    await page.locator(".leaf-seal").scrollIntoViewIfNeeded();
-    await page.locator(".leaf-seal img.seal-cannabis-photo").evaluate(img => img.decode());
-    assert.ok(await page.locator(".leaf-seal img.seal-cannabis-photo").evaluate(img => img.complete && img.naturalWidth>0),
-      "photographic Good Stuff badge leaf failed to load");
+    await page.locator(".nug-seal").scrollIntoViewIfNeeded();
+    await page.locator(".nug-seal img.seal-nug-photo").evaluate(img => img.decode());
+    assert.ok(await page.locator(".nug-seal img.seal-nug-photo").evaluate(img => img.complete && img.naturalWidth>0),
+      "Good Stuff badge nug failed to load");
     await page.locator(".shield-card").scrollIntoViewIfNeeded();
     const brand=page.locator(".shield-card img.dank-shield-weedtech-art");
     await brand.evaluate(img=>img.decode());
@@ -293,7 +293,7 @@ try {
       assert.equal(controller.width,0,
         "unretouched controller photo must remain hidden until a clean licensed cutout is integrated: "+JSON.stringify(controller));
     }
-    assert.equal(await page.locator("img.botanical-foreground").evaluate(el=>el.complete && el.naturalWidth>0),true,"leaf illustration failed");
+    assert.equal(await page.locator("img.smoke-foreground").evaluate(el=>el.complete && el.naturalWidth>0),true,"smoke foreground failed");
     await page.locator("img.brand-smoke-image").evaluate(img=>img.decode());
     assert.equal(await page.locator("img.brand-smoke-image").evaluate(el=>el.complete && el.naturalWidth>0),true,"animated smoke 420 failed");
     const countPaintedPixels = async locator => locator.evaluate(img => {
@@ -309,7 +309,7 @@ try {
         });
     assert.ok(await countPaintedPixels(page.locator("img.brand-smoke-image"))>200,"rendered wordmark loaded but is invisible");
     assert.ok(await countPaintedPixels(page.locator("img.cheers-art"))>200,"CHEERS smoke art loaded but is invisible");
-    assert.ok(await countPaintedPixels(page.locator("img.botanical-foreground"))>100,"new leaf asset loaded but is invisible");
+    assert.ok(await countPaintedPixels(page.locator("img.smoke-foreground"))>100,"smoke foreground loaded but is invisible");
     if(scenario.mobile) {
       assert.equal(await page.locator("img.cheers-leaf").count(),0,"old overlay leaf must not cover realistic CHEERS");
       assert.ok(await countPaintedPixels(page.locator("img.hero-smoke-trail"))>100,"natural left smoke image is invisible");

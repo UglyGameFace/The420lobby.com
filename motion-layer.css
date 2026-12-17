@@ -1,0 +1,26 @@
+/* Motion port layer (2026-12-17): nug/smoke art treatments for the homepage.
+   Animation itself lives in motion-layer.js (Motion library). Nothing in
+   this file hides content: with no JS, no Motion, effects off, or reduced
+   motion, every section renders fully visible and static. */
+
+.hero-nug{position:absolute;z-index:7;top:104px;right:max(3.5vw,20px);width:168px;height:168px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 18px 28px rgba(0,0,0,.5))}
+.hero-wisp{position:absolute;z-index:5;pointer-events:none;opacity:.5;filter:blur(1.5px);object-fit:contain}
+.hero-wisp.wisp-a{left:2%;bottom:44%;width:120px;height:150px}
+.hero-wisp.wisp-b{left:9%;bottom:52%;width:84px;height:106px;opacity:.38}
+.hero-wisp.wisp-c{left:5%;bottom:34%;width:64px;height:82px;opacity:.3}
+
+.nug-seal img.seal-nug-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:15px;opacity:1;transform:rotate(-4deg);mix-blend-mode:normal;mask-image:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+
+.experience-card .card-smoke-photo{position:absolute;top:0;left:0;width:100%;height:70%;object-fit:cover;opacity:.38;filter:blur(1px);mask-image:linear-gradient(to bottom,rgba(0,0,0,.95) 0%,#000 45%,transparent 100%);pointer-events:none}
+.experience-card .card-nug-photo{position:absolute;z-index:1;top:1%;left:50%;transform:translateX(-50%);height:64%;width:auto;max-width:82%;object-fit:contain;opacity:.96;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5));pointer-events:none}
+
+.reality-smoke{opacity:.22}
+
+@media(max-width:760px){
+  .hero-nug{width:88px;height:88px;top:88px;right:8px}
+  .hero .eyebrow{max-width:calc(100% - 96px)}
+  .hero-wisp.wisp-a{left:0;bottom:48%;width:84px;height:106px}
+  .hero-wisp.wisp-b{display:none}
+  .hero-wisp.wisp-c{display:none}
+  .nug-seal img.seal-nug-photo{padding:9px}
+}

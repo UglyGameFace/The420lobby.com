@@ -27,7 +27,7 @@ test("hero communicates a 420-friendly gaming community, not haunted house brand
   }
   assert.match(html,/id="hero-heading"/);
   assert.match(html,/src="\/assets\/haunted-lounge\.svg"/);
-  assert.match(html,/src="\/assets\/approved-leaf\.svg"/);
+  assert.match(html,/class="hero-nug" src="\/assets\/nug-hero\.webp"/);
   assert.match(html,/src="\/assets\/lobby-smoke-420-still\.webp\?v=20261017-smoke-flow4"/);
   assert.match(smokeLogo,/viewBox="0 0 245 116"/);
   assert.match(smokeLogo,/id="smoke-zero"/);
@@ -62,17 +62,22 @@ test("CHEERS and the realistic lit blunt have anchored motion within photographe
     "CHEERS must have many distinct smoke-animation frames instead of CSS pulsing");
 });
 
-test("approved natural leaf art replaces the old geometric foreground", () => {
-  assert.match(leaf, /Organic green leaf from approved design/);
-  assert.match(leaf, /data:image\/png;base64,/);
-  assert.match(leaf, /viewBox="0 0 130 185"/);
-  assert.match(html, /src="\/assets\/approved-leaf\.svg" class="botanical-foreground/);
-  assert.match(html, /class="card-foliage-photo" src="https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/8\/81\/Cannabis-leaf-hemp\.jpg\/960px-Cannabis-leaf-hemp\.jpg"/);
-  assert.match(html, /class="seal-cannabis-photo" src="https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/f\/ff\/Potleaf\.jpg"/);
-  assert.doesNotMatch(html, /class="leaf-seal"[^>]*>\s*<img src="\/assets\/botanical-leaf\.svg"/);
-  assert.match(css, /\.leaf-seal img\.seal-cannabis-photo\{position:absolute;/);
-  assert.doesNotMatch(html, /class="card-leaf" src="\/assets\/botanical-leaf\.svg"/);
-  assert.match(css, /\.card-foliage-photo\{position:absolute;/);
+test("nug and smoke art replaces leaf art across the homepage (owner ruling 2026-12-17)", () => {
+  const nug=fs.readFileSync(new URL("../assets/nug-hero.webp",import.meta.url));
+  assert.equal(nug.toString("ascii",0,4),"RIFF");
+  assert.equal(nug.toString("ascii",8,12),"WEBP");
+  assert.ok(nug.length<200000,"nug art must be optimized");
+  assert.match(html, /class="hero-nug" src="\/assets\/nug-hero\.webp"/);
+  assert.match(html, /class="seal-nug-photo" src="\/assets\/nug-hero\.webp"/);
+  assert.match(html, /class="card-nug-photo" src="\/assets\/nug-hero\.webp"/);
+  assert.match(html, /class="reality-smoke" src="\/assets\/approved-smoke-420\.svg"/);
+  assert.match(html, /class="smoke-foreground scene-layer"/);
+  assert.doesNotMatch(html, /approved-leaf\.svg|botanical-leaf\.svg|Potleaf\.jpg|Cannabis-leaf-hemp\.jpg/);
+  assert.doesNotMatch(html, /leaf-seal|seal-cannabis-photo|card-foliage-photo|reality-leaf|botanical-foreground/);
+  assert.match(css, /\.nug-seal img\.seal-nug-photo\{position:absolute;/);
+  const motionCss=read("motion-layer.css");
+  assert.match(motionCss, /\.card-nug-photo\{/);
+  assert.match(motionCss, /\.hero-nug\{[^}]*width:168px;height:168px;object-fit:contain/);
   assert.match(lounge, /controller is rendered by the image in the hero scene/i);
   assert.doesNotMatch(lounge, /id="lounge-controller"/, "do not keep the fake drawn gamepad");
   assert.match(html, /class="lounge-xbox-controller scene-layer" src="https:\/\/commons\.wikimedia\.org\/wiki\/Special:Redirect\/file\/Xbox_Series_Controller_Carbon_Black\.jpg"/);
@@ -81,6 +86,23 @@ test("approved natural leaf art replaces the old geometric foreground", () => {
   assert.doesNotMatch(lounge, /d="M388 777h223"/);
   assert.doesNotMatch(lounge, /d="M435 732h134l17 44H414Z"/);
   assert.match(icon, /haunted|ghost|\/svg>/i);
+});
+
+test("Motion layer is pinned, gated by existing switches, and fails static", () => {
+  const layer = read("motion-layer.js");
+  const layerCss = read("motion-layer.css");
+  assert.match(html, /src="\/motion-vendor\.js\?v=20261217-motion1"/);
+  assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/motion/);
+  const vendor = read("motion-vendor.js");
+  assert.ok(vendor.includes("11.18.2"), "vendored Motion must be the pinned 11.18.2 build");
+  assert.ok(vendor.includes("Motion"), "vendored Motion UMD global missing");
+  assert.match(html, /src="\/motion-layer\.js\?v=20261217-motion1"/);
+  assert.match(html, /href="\/motion-layer\.css\?v=20261217-motion1"/);
+  for (const token of ["window.Motion", "prefers-reduced-motion", "saveData", "fx-off", "MutationObserver", "inView", "stagger"]) {
+    assert.ok(layer.includes(token), "motion-layer.js missing " + token);
+  }
+  assert.doesNotMatch(layerCss, /\.reveal\{[^}]*opacity:0|\.entrance\{[^}]*opacity:0/,
+    "motion layer CSS must never hide content by default");
 });
 
 test("photo-real smoke moves in raster frames, with a clean text header and preserved lower banner", () => {
@@ -206,7 +228,7 @@ test("interaction controller preserves useful controls and reduced motion", () =
 });
 
 test("CSS has original haunted experience and mobile/performance fallbacks",()=>{
-  for(const item of [".hero-scene",".botanical-foreground",".scene-cobweb",".experience-card",".reality-section",".reality-prism",".reality-slit",".logo-smoke",".join",".fx-off","prefers-reduced-motion","@media(max-width:760px)","@media(hover:none)"])assert.ok(css.includes(item),item);
+  for(const item of [".hero-scene",".smoke-foreground",".scene-cobweb",".experience-card",".reality-section",".reality-prism",".reality-slit",".logo-smoke",".join",".fx-off","prefers-reduced-motion","@media(max-width:760px)","@media(hover:none)"])assert.ok(css.includes(item),item);
   assert.doesNotMatch(css,/\.portal-ring|--magenta:/);
   assert.match(css,/grid-template-columns:repeat\(12,minmax\(0,1fr\)\)/);
   assert.match(css,/experience-card:nth-child\(4n\+1\)/);
