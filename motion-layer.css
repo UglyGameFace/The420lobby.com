@@ -14,6 +14,26 @@
 
 .reality-smoke{opacity:.22}
 
+/* Effects polish (2026-12-17): manifesto row border draw. The bar only
+   exists while the Motion layer is live (html.motion-on); --row-line is
+   driven 0 -> 1 by motion-layer.js as each row staggers in. Without the
+   layer the rows render exactly as styles.css defines them. */
+html.motion-on .proof-rows span{position:relative}
+html.motion-on .proof-rows span::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lime);transform:scaleY(var(--row-line,1));transform-origin:top}
+
+/* Effects polish: primary CTA shine sweep on hover. Desktop fine pointers
+   only, transform on a pseudo-element, never under reduced motion, and
+   gone entirely when the FX toggle is off. */
+html.motion-on .cta-primary{position:relative;overflow:hidden;isolation:isolate}
+html.motion-on .cta-primary::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);transform:translateX(-130%);pointer-events:none}
+@media (hover:hover) and (pointer:fine){
+  html.motion-on .cta-primary:hover::after{transform:translateX(130%);transition:transform .7s ease}
+}
+html.fx-off .cta-primary::after{display:none}
+@media (prefers-reduced-motion: reduce){
+  html.motion-on .cta-primary::after{display:none}
+}
+
 @media(max-width:760px){
   .hero-nug{width:88px;height:88px;top:88px;right:8px}
   .hero .eyebrow{max-width:calc(100% - 96px)}
