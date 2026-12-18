@@ -99,13 +99,33 @@ test("Motion layer is pinned, gated by existing switches, and fails static", () 
   const vendor = read("motion-vendor.js");
   assert.ok(vendor.includes("11.18.2"), "vendored Motion must be the pinned 11.18.2 build");
   assert.ok(vendor.includes("Motion"), "vendored Motion UMD global missing");
-  assert.match(html, /src="\/motion-layer\.js\?v=20261217-motion1"/);
-  assert.match(html, /href="\/motion-layer\.css\?v=20261217-motion1"/);
+  assert.match(html, /src="\/motion-layer\.js\?v=20261217-motion2"/);
+  assert.match(html, /href="\/motion-layer\.css\?v=20261217-motion2"/);
   for (const token of ["window.Motion", "prefers-reduced-motion", "saveData", "fx-off", "MutationObserver", "inView", "stagger"]) {
     assert.ok(layer.includes(token), "motion-layer.js missing " + token);
   }
   assert.doesNotMatch(layerCss, /\.reveal\{[^}]*opacity:0|\.entrance\{[^}]*opacity:0/,
     "motion layer CSS must never hide content by default");
+});
+
+test("Motion effects polish: photo treatment, upgraded reveals, row draw, CTA shine", () => {
+  const layer = read("motion-layer.js");
+  const layerCss = read("motion-layer.css");
+  for (const token of ["kenBurns", "startKb", "stopKb", "repeatType: \"mirror\"",
+    "blur(6px)", "section-kicker", "--row-line", "borderTopColor", "card-visual img"]) {
+    assert.ok(layer.includes(token), "motion-layer.js missing effects token " + token);
+  }
+  assert.ok(layer.includes(".lobby-brand-banner img"), "Ken Burns must target the banner photograph");
+  assert.ok(layer.includes("#lounge-scene-photo"), "Ken Burns must target the lounge photograph");
+  assert.ok(layer.includes("min-width: 1101px"), "lounge Ken Burns must stay inside its clipped desktop frame");
+  assert.match(layerCss, /html\.motion-on \.proof-rows span::before\{[^}]*scaleY\(var\(--row-line,1\)\)/,
+    "manifesto row border draw must be driven by --row-line and gated on motion-on");
+  assert.match(layerCss, /html\.motion-on \.cta-primary::after\{[^}]*translateX\(-130%\)/,
+    "CTA shine must start off-canvas and be gated on motion-on");
+  assert.match(layerCss, /@media \(hover:hover\) and \(pointer:fine\)\{[^}]*\.cta-primary:hover::after\{[^}]*translateX\(130%\)/,
+    "CTA shine sweep must only run for hover-capable fine pointers");
+  assert.match(layerCss, /html\.fx-off \.cta-primary::after\{display:none\}/,
+    "CTA shine must disappear when effects are off");
 });
 
 test("photo-real smoke moves in raster frames, with a clean text header and preserved lower banner", () => {
